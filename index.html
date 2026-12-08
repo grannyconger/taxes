@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first 1040</title>
+<meta name="claude:search" content="A short narrated lesson for high school personal finance students on how a first tax return works: withholding and the W-2, the standard deduction, tax brackets drawn as pockets, why a raise never shrinks take-home pay, and how Box 2 and Line 24 decide a refund. It plays like an interactive explainer with read-along narration, small demos, predict-first questions and a quiz.">
+<style>/* One idea per screen: the words on the left, the thing they describe on the right, and a player that reads along. */
+:root {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --ink: #15171C;
+  --ink-2: #454B56;
+  --ink-3: #9AA0AA;
+  --line: #E3E6EB;
+  --accent: #2F55F4;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E9EEFF;
+  --hl: #FFE27A;
+  --good: #137C47;
+  --good-soft: #E2F4E9;
+  --bad: #B9381F;
+  --bad-soft: #FBE8E3;
+  --shadow: 0 10px 30px rgba(20, 24, 34, .12), 0 1px 3px rgba(20, 24, 34, .08);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D0F13; --surface: #15181F; --ink: #EDEFF3; --ink-2: #BFC5CF; --ink-3: #6E7581; --line: #262A33;
+    --accent: #7D97FF; --accent-ink: #0D0F13; --accent-soft: #1A2240; --hl: #6A5714;
+    --good: #52C98F; --good-soft: #10291C; --bad: #FF8C73; --bad-soft: #351A14;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 19px/1.62 var(--font); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px; padding: 12px 24px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.home { all: unset; cursor: pointer; font-size: 14px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
+.progress { flex: 1; display: flex; gap: 4px; min-width: 0; }
+.progress button { flex: 1; height: 6px; padding: 0; border: 0; border-radius: 3px; background: var(--line); cursor: pointer; transition: background-color .2s ease; }
+.progress button.done { background: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.progress button.cur { background: var(--accent); }
+.count { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* a step */
+main { max-width: 1200px; margin: 0 auto; padding: 52px 32px 150px; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: start; animation: rise .24s ease-out; }
+.step.no-visual { grid-template-columns: minmax(0, 1fr); max-width: 680px; margin: 0 auto; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.text { max-width: 60ch; min-width: 0; }
+.kicker { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.title { margin: 10px 0 20px; font-size: clamp(28px, 3.3vw, 40px); line-height: 1.12; letter-spacing: -.022em; font-weight: 700; text-wrap: balance; }
+.say p { margin: 0 0 16px; }
+.say p.callout { padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); }
+.jots { margin: 4px 0 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.jots .label { margin: 0 0 6px; font-size: 12px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.jots ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.jots li::marker { color: var(--accent); }
+.w { border-radius: 4px; padding: 0 1px; margin: 0 -1px; transition: background-color .12s ease, color .12s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.say.live .w { color: var(--ink-3); }
+.say.live .w.read, .say.live .w.on { color: var(--ink); }
+.w.on { background: var(--hl); }
+.term { font-weight: 650; text-decoration: underline dotted var(--ink-3) 1.5px; text-underline-offset: 4px; cursor: help; }
+.gated .say, .gated .jots, .gated .visual > * { filter: blur(7px); opacity: .35; pointer-events: none; user-select: none; }
+
+/* the visual */
+.visual { position: sticky; top: 92px; margin: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+.visual canvas, .visual img, .visual svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+.visual figcaption, .w-caption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+.ctl { display: flex; align-items: center; gap: 10px; }
+.ctl input[type=range] { width: 160px; accent-color: var(--accent); }
+.ctl output { min-width: 3.5ch; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: 0; background: none; padding: 0; color: var(--ink-2); }
+.switch .knob { width: 38px; height: 22px; border-radius: 11px; background: var(--line); position: relative; transition: background-color .18s ease; }
+.switch .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .18s ease; }
+.switch[aria-checked=true] .knob { background: var(--accent); }
+.switch[aria-checked=true] .knob::after { transform: translateX(16px); }
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.seg button { border: 0; background: none; padding: 5px 11px; border-radius: 7px; cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.seg button[aria-pressed=true] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+
+/* questions */
+.card { margin: 6px 0 22px; padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); animation: rise .22s ease-out; }
+.card .label { margin: 0 0 6px; font-size: 12px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
+.card .q { margin: 0 0 12px; font-size: 18px; font-weight: 620; line-height: 1.4; }
+.choices { display: grid; gap: 8px; }
+.choice { text-align: left; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); cursor: pointer; font-size: 16px; line-height: 1.35; transition: border-color .15s ease, background-color .15s ease; }
+.choice:hover:not(:disabled) { border-color: var(--accent); }
+.choice:disabled { cursor: default; }
+.choice.right { border-color: var(--good); background: var(--good-soft); }
+.choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.why { margin: 12px 0 2px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.why b { color: var(--ink); }
+.skip { margin-top: 10px; border: 0; background: none; padding: 0; font-size: 14px; color: var(--ink-3); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* intro and end */
+.intro, .end { max-width: 760px; margin: 0 auto; animation: rise .24s ease-out; }
+.intro h1 { margin: 6px 0 12px; font-size: clamp(36px, 5vw, 56px); line-height: 1.04; letter-spacing: -.03em; font-weight: 750; text-wrap: balance; }
+.intro .sub { margin: 0 0 22px; font-size: 21px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+.meta { font-size: 14px; color: var(--ink-3); }
+.terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 26px 0 30px; }
+.terms.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .terms, .terms.c2 { grid-template-columns: minmax(0, 1fr); } }
+.terms div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.terms b { display: block; margin-bottom: 2px; font-size: 16px; color: var(--ink); }
+.go { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 17px; cursor: pointer; }
+.go.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.end h2 { margin: 6px 0 16px; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.025em; line-height: 1.08; }
+.recap { margin: 0 0 30px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.recap li { position: relative; padding-left: 30px; }
+.recap li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 12px; height: 7px; border-left: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: rotate(-45deg); }
+.score { font-size: 15px; color: var(--ink-2); margin: 4px 0 18px; }
+.sources { margin: 6px 0 26px; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
+.sources a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .15s ease, text-decoration-color .15s ease; }
+@media (hover: hover) { .sources a:hover { color: var(--ink); text-decoration-color: currentColor; } }
+
+/* the player */
+.player { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 4px; padding: 7px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+.player button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--ink); }
+.player button:hover { background: var(--bg); }
+.player svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.player .primary { width: 46px; height: 46px; background: var(--accent); color: var(--accent-ink); }
+.player .primary:hover { background: var(--accent); filter: brightness(1.06); }
+.player .primary svg { fill: currentColor; stroke: none; }
+.player .i-pause, .player.playing .i-play { display: none; }
+.player.playing .i-pause { display: block; }
+.player .text-btn { width: auto; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.outline { margin: 0 0 30px; padding-left: 22px; color: var(--ink-2); font-size: 17px; display: grid; gap: 4px; }
+.sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+.voice { font-size: 12px; color: var(--ink-3); padding: 0 10px 0 4px; white-space: nowrap; }
+
+.tip { position: fixed; z-index: 30; max-width: 300px; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.45; box-shadow: var(--shadow); pointer-events: none; }
+.tip b { display: block; margin-bottom: 2px; }
+
+@media (max-width: 900px) {
+  main { padding: 26px 18px 140px; }
+  .step { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .visual { position: static; order: -1; }
+  .home { max-width: 40vw; }
+  .voice { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="form">/* The Form: a printed IRS form with blue-pen notes. Overrides the kit's template look. */
+:root, :root:where(*) {
+  --bg: #F3F1EA; --surface: #FBFAF6; --ink: #15171C; --ink-2: #4A4D55; --ink-3: #6B6E75; --line: #D6D1C2;
+  --accent: #2340B8; --accent-ink: #FFFFFF; --accent-soft: #E4E8F6; --hl: #FFE58A;
+  --good: #1F6B45; --good-soft: #E3EEE5; --bad: #C42B2B; --bad-soft: #F6E3DF;
+  --shadow: 0 1px 1px rgb(21 23 28/.05), 0 2px 2px rgb(21 23 28/.05), 0 4px 4px rgb(21 23 28/.05), 0 8px 8px rgb(21 23 28/.05);
+  --font: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --pen: "Kalam", "Segoe Print", cursive;
+  color-scheme: light;
+}
+body { font: 400 18px/1.6 var(--font); background: var(--bg); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+/* top bar: a form header strip */
+.top { background: var(--bg); backdrop-filter: none; border-bottom: 2px solid var(--ink); padding: 10px 24px; }
+.home { font-weight: 700; letter-spacing: 0; }
+.progress { gap: 3px; }
+.progress button { height: 8px; border-radius: 0; background: var(--line); position: relative; }
+.progress button::before { content: ""; position: absolute; inset: -16px 0; }
+.progress button.done { background: var(--ink-2); }
+.progress button.cur { background: var(--accent); }
+
+/* step type */
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--ink-2); display: inline-block; padding: 3px 8px; background: var(--ink); color: var(--bg); }
+.title { font-weight: 700; letter-spacing: -.01em; margin: 14px 0 18px; }
+.say p.callout { position: relative; border-radius: 0; background: none; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent);
+  font-family: var(--pen); font-size: 21px; line-height: 1.45; color: var(--accent); }
+.say.live p.callout .w { color: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+.say.live p.callout .w.read, .say.live p.callout .w.on { color: var(--accent); }
+.w { border-radius: 2px; }
+.term { text-decoration: underline dotted var(--ink-2) 1.5px; }
+
+/* key points: blue-pen notes */
+.jots { border-top: 0; padding-top: 0; margin-top: 8px; }
+.jots .label { font-family: var(--pen); font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--accent); font-weight: 400; }
+.jots ul { font-family: var(--pen); font-size: 18px; color: var(--accent); padding-left: 22px; gap: 2px; }
+.jots li::marker { content: "✓  "; color: var(--accent); }
+
+/* the visual: a form panel */
+.visual { border-radius: 0; border: 0; box-shadow: 0 0 0 1px var(--ink); background: var(--surface); padding: 16px; }
+.visual canvas, .visual img { border-radius: 0; }
+.visual img { outline: 1px solid rgb(0 0 0/.1); outline-offset: -1px; }
+.ctl input[type=range] { accent-color: var(--accent); width: 180px; height: 28px; }
+.switch .knob { border-radius: 11px; }
+.switch { min-height: 40px; }
+
+/* questions: a form box */
+.card { border-radius: 0; border: 0; box-shadow: 0 0 0 1.5px var(--ink); background: var(--surface); }
+.card .label { color: var(--bad); font-weight: 800; letter-spacing: .08em; }
+.choice { border-radius: 0; background: var(--bg); border: 0; box-shadow: inset 0 0 0 1px var(--line); min-height: 44px; position: relative; padding-left: 44px; transition: background-color .15s ease, box-shadow .15s ease; }
+.choice::before { content: ""; position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; box-shadow: inset 0 0 0 1.5px var(--ink); background: var(--surface); }
+@media (hover: hover) and (pointer: fine) { .choice:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--ink); border-color: transparent; } }
+.choice:active:not(:disabled) { background: var(--line); }
+.choice.right { background: var(--good-soft); box-shadow: inset 0 0 0 1.5px var(--good); }
+.choice.right::before { background: var(--good); box-shadow: none; }
+.choice.wrong { background: var(--bad-soft); box-shadow: inset 0 0 0 1.5px var(--bad); }
+.choice.wrong::before { background: var(--bad); box-shadow: none; }
+.why { font-size: 16px; }
+
+/* intro: a cover sheet */
+.intro { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+.intro > .kicker { grid-column: 1 / -1; justify-self: start; }
+.intro h1 { grid-column: 1; grid-row: 2; font-weight: 800; letter-spacing: -.022em; margin-top: 18px; }
+.intro .sub { grid-column: 1; grid-row: 3; }
+.intro .meta { margin: 0; padding: 4px 10px; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.intro .meta:nth-of-type(3) { grid-column: 2; grid-row: 2; align-self: end; justify-self: start; margin-top: 18px; }
+.intro .terms { grid-column: 2; grid-row: 3 / span 4; align-self: start; margin: 0 0 0; display: block; counter-reset: ln; box-shadow: 0 0 0 1px var(--ink); background: var(--surface); }
+.intro .terms div { border: 0; border-radius: 0; background: none; padding: 12px 14px 12px 46px; position: relative; font-size: 15px; color: var(--ink-2); }
+.intro .terms div + div { border-top: 1px solid var(--line); }
+.intro .terms div::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; top: 0; bottom: 0; width: 32px; display: grid; place-items: start center; padding-top: 13px; font-size: 13px; font-weight: 700; color: var(--ink); border-right: 1px solid var(--line); }
+.intro .terms b { font-size: 16px; }
+.intro .meta:nth-of-type(4) { grid-column: 1; grid-row: 4; margin-top: 10px; justify-self: start; }
+.intro .outline { grid-column: 1; grid-row: 5; list-style: none; padding: 0; margin: 10px 0 26px; counter-reset: st; font-size: 16px; color: var(--ink); gap: 0; }
+.intro .outline li { counter-increment: st; display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px dotted var(--ink-3); }
+.intro .outline li::before { content: counter(st); font-weight: 700; color: var(--accent); min-width: 1.2em; font-variant-numeric: tabular-nums; }
+.intro > div:last-child { grid-column: 1; grid-row: 6; }
+@media (max-width: 900px) {
+  .intro { display: block; }
+  .intro .meta { display: inline-block; margin-top: 18px; }
+  .intro .terms { margin: 8px 0 20px; }
+}
+
+/* buttons */
+.go { border-radius: 0; background: var(--ink); color: var(--bg); min-height: 48px; transition: transform .15s ease-out, background-color .15s ease; }
+.go:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .go:hover { background: var(--accent); } .go.ghost:hover { background: var(--surface); box-shadow: 0 0 0 1.5px var(--ink); } }
+.go.ghost { background: transparent; color: var(--ink); border: 0; box-shadow: 0 0 0 1px var(--ink); }
+
+/* end: recap, quiz, sources */
+.end h2 { font-weight: 800; letter-spacing: -.02em; }
+.end > .kicker { margin-top: 24px; }
+.end > .kicker:first-child { margin-top: 0; }
+.recap li::before { border-color: var(--accent); }
+.recap li { font-family: var(--font); }
+.score { font-variant-numeric: tabular-nums; }
+.sources { font-size: 14px; color: var(--ink-2); padding-left: 22px; }
+.sources a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+
+/* player: a square ink strip that never sits on the words */
+.player { border-radius: 0; border: 0; box-shadow: 0 0 0 1px var(--ink), var(--shadow); background: var(--surface); padding: 6px; }
+.player button { border-radius: 0; width: 44px; height: 44px; }
+.player .primary { background: var(--ink); color: var(--bg); border-radius: 0; }
+.player .primary:hover { background: var(--accent); filter: none; }
+@media (hover: hover) and (pointer: fine) { .player button:hover { background: var(--bg); } }
+.player .text-btn { border-radius: 0; }
+main { padding-bottom: 170px; }
+@media (max-width: 900px) { main { padding-bottom: 150px; } .player { bottom: max(12px, env(safe-area-inset-bottom)); } }
+
+.tip { border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .go:active { transform: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="home" id="home" type="button">Your first 1040</button>
+  <nav class="progress" id="progress" aria-label="Steps"></nav>
+  <span class="count" id="count" aria-live="polite"></span>
+</header>
+<main id="app"></main>
+<div class="player" id="player" role="toolbar" aria-label="Narration">
+  <button id="prev" type="button" aria-label="Previous step (Left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button id="play" type="button" class="primary" aria-label="Play narration (Space)"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>
+  <button id="next" type="button" aria-label="Next step (Right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="speed" type="button" class="text-btn" aria-label="Narration speed">1×</button>
+  <span class="voice" id="voice"></span>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<audio id="audio" preload="auto"></audio>
+<script>window.LESSON = {"title": "Your first 1040", "subtitle": "Where every number on your first tax return comes from, from a paycheck to a refund.", "terms": [{"term": "withholding", "def": "Income tax your employer takes out of each paycheck and sends to the government for you."}, {"term": "standard deduction", "def": "A set amount you subtract from your wages before any income tax is figured."}, {"term": "taxable income", "def": "The part of your pay that the tax rates actually apply to."}, {"term": "tax bracket", "def": "A range of taxable income that is taxed at one rate."}], "steps": [{"id": "withholding", "title": "Your job pays your income tax in advance", "say": "Your first job pays your income tax for you, a little at a time. On day one, say as a lifeguard at a city pool, you fill out a form called a W-4. Then every paycheck, your employer holds back some money, called **withholding**, and sends it to the Internal Revenue Service, or IRS.\n\nBy January 31, your employer gives you a **W-2**, a summary of your year. Two boxes matter. Box 1 is your wages. Box 2 is the federal income tax already taken out.\n\nYour tax return, Form 1040, checks that guess. Box 1 goes on Line 1a, and Box 2 goes on Line 25a. Then the form works out what you really owed.", "jots": ["W-4: filled out on day one", "Withholding: tax held from every paycheck", "W-2 arrives by January 31", "Box 1 to 1a, box 2 to 25a"], "image": "assets/w2-to-1040.png", "alt": "Jordan’s W-2 with Box 1 and Box 2 circled in pen, and arrows carrying them to Lines 1a and 25a of a Form 1040.", "caption": "Jordan’s W-2. The pen loops mark the two boxes the 1040 needs.", "check": {"q": "Which W-2 box goes on Line 1a of the 1040?", "choices": ["Box 1, your wages", "Box 2, the tax already taken out", "Whichever box is bigger"], "answer": 0, "why": "Line 1a is wages, and Box 1 is your wages. Box 2 is tax already paid, and it goes on Line 25a."}, "sources": [{"claim": "By January 31, your employer gives you a W-2", "title": "IRS, IR-2025-15: Wage statements and certain information returns due by Jan. 31", "url": "https://www.irs.gov/newsroom/irs-reminder-wage-statements-and-certain-information-returns-due-by-jan-31"}]}, {"id": "deduction", "title": "The first $14,600 you earn isn’t taxed", "predict": {"q": "Tia earned $21,500 at a grocery store last year. How much of that does income tax apply to?", "choices": ["All $21,500", "$6,900", "None of it, because she’s still in high school"], "answer": 1, "why": "Everyone first subtracts the standard deduction. $21,500 minus $14,600 leaves $6,900, and only that part is taxed."}, "say": "Income tax never touches all of your pay. First you subtract the **standard deduction**, a set amount anyone filing alone gets to keep tax free. For 2024 it’s $14,600.\n\nTake Tia, who made $21,500 at a grocery store. [[split]]Her first $14,600 is set aside. What’s left, $6,900, is her **taxable income**, the only part the tax rates apply to. On the 1040, the deduction is Line 12 and taxable income is Line 15.\n\nIf you earn less than the deduction, your taxable income is zero.\n\n> If your only income in 2024 was a job that paid less than $14,600, you didn’t have to file. But filing is how you get your withheld tax back.", "jots": ["Taxable income = wages − $14,600", "Line 12: deduction. Line 15: taxable", "Earned under $14,600? $0 taxable"], "widget": "deduct", "widgetOptions": {"wages": 21500}, "caption": "Slide the wages. The hatched part is the deduction, set aside tax free.", "sources": [{"claim": "For 2024 it’s $14,600", "title": "IRS, IR-2023-208: IRS provides tax inflation adjustments for tax year 2024", "url": "https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2024"}, {"claim": "a job that paid less than $14,600, you didn’t have to file", "title": "IRS Publication 501 (2024), Dependents, Standard Deduction, and Filing Information", "url": "https://www.irs.gov/pub/irs-pdf/p501.pdf"}, {"claim": "filing is how you get your withheld tax back", "title": "IRS: Check if you need to file a tax return", "url": "https://www.irs.gov/individuals/check-if-you-need-to-file-a-tax-return"}]}, {"id": "pockets", "title": "Tax brackets fill like pockets, lowest rate first", "say": "Taxable income isn’t taxed at one rate. It’s split into **tax brackets**, ranges of income that each have their own rate.\n\nPicture each bracket as a pocket. [[fill]]Your dollars fill the 10% pocket first. It holds the first $11,600. Only then do dollars spill into the 12% pocket, which runs up to $47,150. Above that sits a 22% pocket, and higher ones beyond it.\n\nWith $30,000 of taxable income, $11,600 sits in the 10% pocket, for $1,160 of tax. The other $18,400 lands in the 12% pocket, for $2,208. Add them, and the tax is $3,368.\n\nWhere the picture breaks: you can stuff real pockets in any order, but tax pockets always fill from the lowest rate up.", "jots": ["Bracket: an income range with one rate", "10% pocket: the first $11,600", "12% pocket: up to $47,150", "$30,000: $1,160 + $2,208 = $3,368"], "widget": "pockets", "widgetOptions": {"ti": 30000}, "caption": "Drag the slider. Dollars fill each pocket from the left, and the hatching is your money.", "check": {"q": "Someone has $5,000 of taxable income. Which pockets does it fill?", "choices": ["Only the 10% pocket", "The 10% and 12% pockets", "All of them, a little each"], "answer": 0, "why": "The 10% pocket holds the first $11,600, so $5,000 never reaches the 12% pocket."}, "sources": [{"claim": "It holds the first $11,600", "title": "IRS, IR-2023-208: IRS provides tax inflation adjustments for tax year 2024", "url": "https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2024"}, {"claim": "which runs up to $47,150", "title": "IRS, IR-2023-208: IRS provides tax inflation adjustments for tax year 2024", "url": "https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2024"}]}, {"id": "raise", "title": "A raise never shrinks your take-home pay", "predict": {"q": "Your taxable income is $47,000. A $1,000 raise pushes you past $47,150, into the 22% bracket. What happens?", "choices": ["All your income is now taxed at 22%, so you take home less", "Only the dollars above $47,150 are taxed at 22%", "Nothing changes until next year"], "answer": 1, "why": "Each rate only touches the dollars inside its own pocket. $850 of the raise is taxed at 22%, and the other $150 at 12%."}, "say": "Lots of people fear a raise that moves them into a higher bracket. Here’s what really happens.\n\nSay your taxable income goes from $47,000 to $48,000. [[raise]]The first $150 of that raise still fits in the 12% pocket, so the tax on it is $18. The other $850 spills into the 22% pocket, so the tax on it is $187. Every dollar you already had is taxed exactly as before.\n\nYour income tax goes up $205, so after income tax you still keep $795 of the raise. The rate on your last dollar is your **marginal rate**, and it never applies to all of your income.\n\n> In 2024, the top rate, 37%, only touched a single filer’s dollars above $609,350.", "jots": ["Only dollars past $47,150 pay 22%", "$1,000 raise: +$205 income tax", "Marginal rate: rate on your last dollar"], "widget": "pockets", "widgetOptions": {"mode": "raise", "raise": true}, "caption": "Zoomed in near $47,150. Hatching is income you already had. Solid blue is the raise.", "sources": [{"claim": "only touched a single filer’s dollars above $609,350", "title": "IRS, IR-2023-208: IRS provides tax inflation adjustments for tax year 2024", "url": "https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2024"}]}, {"id": "settle", "title": "Box 2 against Line 24 decides refund or owe", "say": "Now the 1040 settles up. Line 24 is your total tax, what you truly owed for the year. Line 25a is what you already paid, copied from Box 2 of your W-2.\n\nTake Jordan, a lifeguard whose tax came to $383 while $820 was withheld. He paid $437 too much, so he gets a **refund** of $437. [[flip]]If only $300 had been withheld, he’d owe the other $83, due by April 15.\n\n> In 2025, the IRS sent more than 103 million refunds. The average one was $3,167.\n\nA refund isn’t a bonus. It’s your own money coming back to you.", "jots": ["Line 24: the tax you owed", "Line 25a: tax already paid, box 2", "Paid more: refund. Paid less: you owe", "A refund is your own money back"], "widget": "settle", "widgetOptions": {"paid": 820, "owed": 383}, "caption": "Slide Box 2 to change what was withheld. The hatched piece is the difference.", "check": {"q": "Box 2 shows $1,200 and Line 24 is $950. What happens?", "choices": ["A refund of $250", "You owe $250", "A refund of $1,200"], "answer": 0, "why": "You paid $1,200 against a $950 bill, so the extra $250 comes back to you."}, "sources": [{"claim": "due by April 15", "title": "IRS Topic no. 301, When, how and where to file", "url": "https://www.irs.gov/taxtopics/tc301"}, {"claim": "the IRS sent more than 103 million refunds", "title": "IRS, Filing season statistics for week ending Dec. 26, 2025", "url": "https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-dec-26-2025"}, {"claim": "The average one was $3,167", "title": "IRS, Filing season statistics for week ending Dec. 26, 2025", "url": "https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-dec-26-2025"}]}, {"id": "path", "title": "Four moves fill the whole 1040", "say": "Every 1040 in this unit follows the same four moves.\n\nEarn: copy your wages from Box 1 onto Line 1a. Subtract: take away the $14,600 standard deduction to get taxable income on Line 15. Tax: Line 24, which comes from the tax table built on those pockets. Compare: copy Box 2 onto Line 25a, and the difference is your refund or what you owe.\n\n> Earn, subtract, tax, compare.\n\nYou’ll meet this for real the January after your first job, when a W-2 shows up. File by April 15, and if you overpaid, that money comes back to you.", "jots": ["Earn: Box 1 to Line 1a", "Subtract: minus $14,600 is Line 15", "Tax: Line 24, from the table", "Compare: Box 2 on 25a, then settle"], "image": "assets/jordan-1040.png", "alt": "Jordan’s 1040 filled in blue pen: Lines 1a, 12, 15, 24, 25a and 34, with a red REFUND $437 stamp.", "caption": "Jordan’s whole return, start to finish.", "aid": "Earn, subtract, tax, compare", "sources": [{"claim": "the $14,600 standard deduction", "title": "IRS, IR-2023-208: IRS provides tax inflation adjustments for tax year 2024", "url": "https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2024"}, {"claim": "File by April 15", "title": "IRS Topic no. 301, When, how and where to file", "url": "https://www.irs.gov/taxtopics/tc301"}]}], "recap": ["Your employer withholds income tax from every paycheck, and your W-2 shows wages in Box 1 and tax already paid in Box 2.", "Subtract the $14,600 standard deduction from your wages to get taxable income.", "Brackets fill like pockets from the lowest rate up, so a raise only adds tax on the new dollars.", "Compare Line 24 to Line 25a: paid more means a refund, paid less means you owe the rest."], "quiz": [{"q": "Mia’s W-2 Box 1 says $20,000. What is her taxable income?", "choices": ["$20,000", "$5,400", "$14,600"], "answer": 1, "why": "$20,000 minus the $14,600 standard deduction leaves $5,400 of taxable income."}, {"q": "With $30,000 of taxable income, what is the tax by pocket math?", "choices": ["$3,600, which is 12% of $30,000", "$3,368", "$3,000, which is 10% of $30,000"], "answer": 1, "why": "$11,600 at 10% is $1,160, and the other $18,400 at 12% is $2,208. Together that’s $3,368."}, {"q": "Line 24 is $1,300 and Box 2 is $1,000. What does the 1040 say?", "choices": ["A refund of $300", "You owe $300", "You owe $1,300"], "answer": 1, "why": "You paid $1,000 of a $1,300 bill, so you still owe the other $300."}]}; window.NARRATION = {};</script>
+<script>// Helpers for a lesson's interactive pieces. A lesson's widgets.js registers each piece with learn.widget(name, fn);
+// fn(host, api) builds it inside host and may return { cue(name), destroy() }. See references/widgets.md.
+window.learn = (() => {
+  const widgets = {};
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  // A crisp canvas at any screen density. draw(ctx, w, h) runs on every redraw(), in CSS pixels.
+  function canvas(host, { width = 640, height = 400, draw }) {
+    const c = el('canvas');
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    c.width = Math.round(width * dpr); c.height = Math.round(height * dpr);
+    c.style.aspectRatio = `${width} / ${height}`;
+    host.appendChild(c);
+    const ctx = c.getContext('2d');
+    const api = {
+      el: c, ctx, width, height,
+      redraw() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height); draw(ctx, width, height); },
+      // pointer position in canvas pixels
+      point(ev) { const r = c.getBoundingClientRect(); return { x: (ev.clientX - r.left) * width / r.width, y: (ev.clientY - r.top) * height / r.height }; },
+    };
+    api.redraw();
+    return api;
+  }
+
+  function controls(host) { const row = el('div', 'controls'); host.appendChild(row); return row; }
+
+  function slider(host, { label, min = 0, max = 1, step = 0.01, value = min, format = (v) => v, onInput }) {
+    const wrap = el('label', 'ctl'); const name = el('span', null, label);
+    const input = el('input'); Object.assign(input, { type: 'range', min, max, step, value });
+    const out = el('output', null, format(+value));
+    input.addEventListener('input', () => { out.textContent = format(+input.value); onInput && onInput(+input.value); });
+    wrap.append(name, input, out); host.appendChild(wrap);
+    return { el: input, set(v) { input.value = v; out.textContent = format(+v); onInput && onInput(+v); } };
+  }
+
+  function toggle(host, { label, value = false, onChange }) {
+    const b = el('button', 'switch'); b.type = 'button'; b.setAttribute('role', 'switch');
+    const knob = el('span', 'knob'); b.append(knob, el('span', null, label));
+    let on = !!value; b.setAttribute('aria-checked', on);
+    const set = (v) => { on = !!v; b.setAttribute('aria-checked', on); onChange && onChange(on); };
+    b.addEventListener('click', () => set(!on));
+    host.appendChild(b);
+    return { el: b, set, get: () => on };
+  }
+
+  function segmented(host, { label, options, value, onChange }) {
+    const wrap = el('div', 'ctl'); if (label) wrap.appendChild(el('span', null, label));
+    const seg = el('div', 'seg'); seg.setAttribute('role', 'group');
+    let cur = value ?? options[0].value; const btns = [];
+    const set = (v) => { cur = v; btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === String(v))); onChange && onChange(v); };
+    for (const o of options) { const b = el('button', null, o.label); b.type = 'button'; b.dataset.v = String(o.value); b.addEventListener('click', () => set(o.value)); btns.push(b); seg.appendChild(b); }
+    btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === String(cur)));
+    wrap.appendChild(seg); host.appendChild(wrap);
+    return { el: seg, set, get: () => cur };
+  }
+
+  function caption(host, text) { const p = el('p', 'w-caption', text); host.appendChild(p); return p; }
+
+  // A looping animation: frame(t, dt) gets seconds since start. Stops itself when the widget is destroyed.
+  function animate(frame) {
+    let raf = 0, t0 = 0, last = 0;
+    const tick = (now) => { if (!t0) t0 = last = now; frame((now - t0) / 1000, (now - last) / 1000); last = now; raf = requestAnimationFrame(tick); };
+    return { start() { if (!raf) { t0 = 0; raf = requestAnimationFrame(tick); } }, stop() { cancelAnimationFrame(raf); raf = 0; } };
+  }
+
+  // Tween a number from a to b over ms, calling set(v) each frame (ease-out).
+  function tween(a, b, ms, set) {
+    const t0 = performance.now();
+    return new Promise((done) => { const step = (now) => { const k = Math.min(1, (now - t0) / ms); set(a + (b - a) * (1 - Math.pow(1 - k, 3))); k < 1 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); });
+  }
+
+  return { widget: (name, fn) => { widgets[name] = fn; }, widgets, el, css, canvas, controls, slider, toggle, segmented, caption, animate, tween };
+})();
+</script>
+<script>// Your first 1040: three demos drawn from the real numbers (2024, single filer).
+// deduct: wages minus the standard deduction. pockets: brackets filling in order, and a zoomed view of a raise.
+// settle: tax paid (W-2 box 2) against tax owed (Line 24).
+(() => {
+  const W = 560, H = 380;
+  const PAPER = '#FBFAF6', INK = '#15171C', MUTE = '#4A4D55', ACCENT = '#2340B8';
+  const FONT = '"Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+  const STD = 14600;
+  const BR = [[0, 11600, 0.10], [11600, 47150, 0.12], [47150, 100525, 0.22]];
+  const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+  function text(ctx, s, x, y, { size = 15, weight = 600, color = INK, align = 'left', base = 'alphabetic' } = {}) {
+    ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = base; ctx.fillText(s, x, y);
+    return ctx.measureText(s).width;
+  }
+  // Pen-style hatching inside a rectangle (the deck's "money in the pocket" mark).
+  function hatch(ctx, x, y, w, h, { color = ACCENT, gap = 9, width = 2.4 } = {}) {
+    if (w <= 0 || h <= 0) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
+    for (let d = -h; d < w + h; d += gap) { ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); }
+    ctx.stroke(); ctx.restore();
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  // ------------------------------------------------------------------ deduct
+  learn.widget('deduct', (host, { options: o }) => {
+    const st = { wages: o.wages || 24300, split: 1 };
+    const X0 = 40, X1 = 520, MAX = 40000, k = (X1 - X0) / MAX;
+    const cv = learn.canvas(host, { width: W, height: H, draw: (ctx, w, h) => {
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, w, h);
+      const y = 150, bh = 64;
+      const ded = Math.min(st.wages, STD), taxable = Math.max(0, st.wages - STD);
+      const xd = X0 + ded * k, xw = X0 + st.wages * k;
+      // the whole paycheck year, bracketed above
+      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(X0, 58); ctx.lineTo(X0, 50); ctx.lineTo(xw, 50); ctx.lineTo(xw, 58); ctx.stroke();
+      text(ctx, `W-2 box 1 wages: ${money(st.wages)}`, clamp((X0 + xw) / 2, X0 + 110, X1 - 110), 38, { align: 'center', size: 16 });
+      // taxable part: solid ink
+      ctx.fillStyle = INK; ctx.fillRect(xd, y, Math.max(0, xw - xd), bh);
+      // deduction part: fades from ink to pen hatching as it is "set aside"
+      ctx.globalAlpha = 1 - st.split; ctx.fillRect(X0, y, xd - X0, bh); ctx.globalAlpha = 1;
+      ctx.fillStyle = PAPER; ctx.globalAlpha = st.split; ctx.fillRect(X0, y, xd - X0, bh); ctx.globalAlpha = 1;
+      if (st.split > 0) { ctx.globalAlpha = st.split; hatch(ctx, X0, y, xd - X0, bh); ctx.globalAlpha = 1; }
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.strokeRect(X0, y, xw - X0, bh);
+      if (taxable > 0) { ctx.beginPath(); ctx.moveTo(xd, y); ctx.lineTo(xd, y + bh); ctx.stroke(); }
+      // labels on the parts: deduction above, taxable below
+      const dc = clamp((X0 + xd) / 2, X0 + 80, X1 - 80);
+      text(ctx, 'standard deduction', dc, 112, { align: 'center', size: 15 });
+      text(ctx, `${money(ded)}, not taxed`, dc, 132, { align: 'center', size: 14, weight: 500, color: MUTE });
+      if (taxable > 0) {
+        const tc = clamp((xd + xw) / 2, X0 + 70, X1 - 70);
+        text(ctx, 'taxable income', tc, y + bh + 26, { align: 'center', size: 15 });
+        text(ctx, money(taxable), tc, y + bh + 48, { align: 'center', size: 15, color: ACCENT, weight: 700 });
+      } else {
+        text(ctx, 'taxable income: $0', clamp(xw + 10, X0, X1 - 150), y + bh + 26, { size: 15 });
+      }
+      // the line math
+      const eq = `${money(st.wages)} − ${money(STD)} = `;
+      const ew = text(ctx, eq, 40, 330, { size: 22, weight: 700 });
+      text(ctx, money(taxable), 40 + ew, 330, { size: 22, weight: 800, color: ACCENT });
+      text(ctx, taxable > 0 ? 'Line 1a minus Line 12 is Line 15' : 'below zero counts as zero', 40, 356, { size: 14, weight: 500, color: MUTE });
+    } });
+    const row = learn.controls(host);
+    document.fonts?.ready.then(() => cv.redraw());
+    const s = learn.slider(row, { label: 'W-2 box 1 wages', min: 5000, max: 40000, step: 100, value: st.wages, format: money, onInput: (v) => { st.wages = v; cv.redraw(); } });
+    return {
+      cue(name) {
+        if (name === 'split') { st.split = 0; cv.redraw(); learn.tween(0, 1, 900, (v) => { st.split = v; cv.redraw(); }); }
+        if (name === 'small') s.set(9000);
+      },
+    };
+  });
+
+  // ------------------------------------------------------------------ pockets
+  learn.widget('pockets', (host, { options: o }) => {
+    const raiseMode = o.mode === 'raise';
+    const st = { ti: raiseMode ? 47000 : (o.ti ?? 30000), raise: raiseMode ? (o.raise ?? true) : false };
+    const LO = raiseMode ? 44000 : 0, HI = raiseMode ? 50000 : 60000;
+    const X0 = 30, X1 = 530, k = (X1 - X0) / (HI - LO);
+    const x = (d) => X0 + (clamp(d, LO, HI) - LO) * k;
+    const LY = 78, PT = 96, PB = 236, R = 26;
+
+    function pocketPath(ctx, xa, xb, openLeft, openRight) {
+      ctx.beginPath();
+      if (openLeft) { ctx.moveTo(xa, PB); } else { ctx.moveTo(xa, PT); ctx.lineTo(xa, PB - R); ctx.quadraticCurveTo(xa, PB, xa + R, PB); }
+      if (openRight) { ctx.lineTo(xb, PB); } else { ctx.lineTo(xb - R, PB); ctx.quadraticCurveTo(xb, PB, xb, PB - R); ctx.lineTo(xb, PT); }
+    }
+
+    const cv = learn.canvas(host, { width: W, height: H, draw: (ctx) => {
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+      const total = raiseMode && st.raise ? st.ti + 1000 : st.ti;
+      // number line
+      ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X0, LY); ctx.lineTo(X1, LY); ctx.stroke();
+      const ticks = raiseMode ? [47150] : [0, 11600, 47150];
+      for (const t of ticks) {
+        ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x(t), LY - 8); ctx.lineTo(x(t), LY + 8); ctx.stroke();
+        if (raiseMode) text(ctx, money(t), x(t) + 7, LY - 12, { size: 12, weight: 600, color: MUTE });
+        else text(ctx, money(t), x(t), LY - 14, { align: t === 0 ? 'left' : 'center', size: 12, weight: 600, color: MUTE });
+      }
+      if (raiseMode) text(ctx, 'zoomed in: $44,000 to $50,000', X1, 20, { align: 'right', size: 12, weight: 500, color: MUTE });
+      // pockets
+      const visible = BR.filter(([lo, hi]) => hi > LO && lo < HI);
+      for (const [lo, hi, rate] of visible) {
+        const xa = x(lo) + (lo > LO ? 5 : 0), xb = x(hi) - (hi < HI ? 5 : 0);
+        const openL = lo < LO, openR = hi > HI;
+        // money already in this pocket (pen hatching), filled left to right along the line
+        const base = raiseMode ? st.ti : total;
+        const fa = Math.max(lo, LO), fb = Math.min(hi, base, HI);
+        if (fb > fa) {
+          ctx.save(); pocketPath(ctx, xa, xb, openL, openR); ctx.lineTo(xb, PT + 40); ctx.lineTo(xa, PT + 40); ctx.closePath(); ctx.clip();
+          hatch(ctx, x(fa), PT + 40, x(fb) - x(fa), PB - PT - 40);
+          ctx.restore();
+        }
+        // a raise's new dollars, solid
+        if (raiseMode && st.raise) {
+          const ra = Math.max(lo, st.ti), rb = Math.min(hi, st.ti + 1000);
+          if (rb > ra) {
+            ctx.save(); pocketPath(ctx, xa, xb, openL, openR); ctx.lineTo(xb, PT + 40); ctx.lineTo(xa, PT + 40); ctx.closePath(); ctx.clip();
+            ctx.fillStyle = ACCENT; ctx.fillRect(x(ra), PT + 40, x(rb) - x(ra), PB - PT - 40); ctx.restore();
+          }
+        }
+        ctx.strokeStyle = INK; ctx.lineWidth = 3; pocketPath(ctx, xa, xb, openL, openR); ctx.stroke();
+        const lx = openL ? Math.max(xa + 12, X0 + 12) : xa + 12;
+        text(ctx, `${Math.round(rate * 100)}%`, lx, PT + 26, { size: 22, weight: 800 });
+        if (!raiseMode) {
+          const inside = Math.max(0, Math.min(hi, total) - lo);
+          const cx = (xa + Math.min(xb, X1)) / 2;
+          if (inside > 0) {
+            text(ctx, `${money(inside)} in`, cx, PB + 26, { align: 'center', size: 13, weight: 600, color: MUTE });
+            text(ctx, `${money(inside * rate)} tax`, cx, PB + 46, { align: 'center', size: 14, weight: 700, color: ACCENT });
+          } else {
+            text(ctx, 'empty', cx, PB + 26, { align: 'center', size: 13, weight: 500, color: MUTE });
+          }
+        }
+      }
+      // where your income reaches
+      const mark = (d, label, y) => {
+        ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.moveTo(x(d) - 7, LY - 20); ctx.lineTo(x(d) + 7, LY - 20); ctx.lineTo(x(d), LY - 6); ctx.closePath(); ctx.fill();
+        text(ctx, label, clamp(x(d), X0 + 50, X1 - 50), y, { align: 'center', size: 14, weight: 700, color: ACCENT });
+      };
+      if (raiseMode) {
+        mark(st.ti, `before: ${money(st.ti)}`, 30);
+        if (st.raise) mark(st.ti + 1000, `after: ${money(st.ti + 1000)}`, 48);
+        if (st.raise) {
+          const a = 47150 - st.ti, b = 1000 - a;
+          text(ctx, `+${money(a)} at 12% = ${money(a * 0.12)}`, x(st.ti) - 6, PB + 28, { align: 'right', size: 14, weight: 700, color: ACCENT });
+          text(ctx, `+${money(b)} at 22% = ${money(b * 0.22)}`, x(47150) + 18, PB + 28, { size: 14, weight: 700, color: ACCENT });
+          const extra = a * 0.12 + b * 0.22;
+          const w1 = text(ctx, `Extra income tax: ${money(extra)}. `, 30, 330, { size: 20, weight: 700 });
+          text(ctx, `You keep ${money(1000 - extra)}.`, 30 + w1, 330, { size: 20, weight: 800, color: ACCENT });
+          text(ctx, 'Every dollar you already had is taxed exactly as before.', 30, 356, { size: 14, weight: 500, color: MUTE });
+        } else {
+          text(ctx, 'Turn on the raise to see which pocket the new dollars land in.', 30, 330, { size: 16, weight: 600, color: MUTE });
+        }
+      } else {
+        mark(total, money(total), 36);
+        const parts = BR.map(([lo, hi, r]) => Math.max(0, Math.min(hi, total) - lo) * r).filter((t) => t > 0);
+        const sum = parts.reduce((a, b) => a + b, 0);
+        const lead = parts.length ? 'Tax: ' + parts.map(money).join(' + ') + ' = ' : 'Tax: ';
+        const w1 = text(ctx, lead, 30, 330, { size: 20, weight: 700 });
+        text(ctx, money(sum), 30 + w1, 330, { size: 20, weight: 800, color: ACCENT });
+        text(ctx, 'pocket math. The official Line 24 comes from the IRS tax table.', 30, 356, { size: 13, weight: 500, color: MUTE });
+      }
+    } });
+    const row = learn.controls(host);
+    let s = null, t = null;
+    document.fonts?.ready.then(() => cv.redraw());
+    if (raiseMode) t = learn.toggle(row, { label: 'Add a $1,000 raise', value: st.raise, onChange: (v) => { st.raise = v; cv.redraw(); } });
+    else s = learn.slider(row, { label: 'Taxable income', min: 0, max: 60000, step: 100, value: st.ti, format: money, onInput: (v) => { st.ti = v; cv.redraw(); } });
+    return {
+      cue(name) {
+        if (name === 'fill' && s) { const to = o.ti ?? 30000; learn.tween(0, to, 1400, (v) => s.set(Math.round(v / 100) * 100)); }
+        if (name === 'raise' && t) t.set(true);
+      },
+    };
+  });
+
+  // ------------------------------------------------------------------ settle
+  learn.widget('settle', (host, { options: o }) => {
+    const st = { paid: o.paid ?? 820, owed: o.owed ?? 383 };
+    const X0 = 150, X1 = 520, MAX = 1500, k = (X1 - X0) / MAX;
+    const cv = learn.canvas(host, { width: W, height: H, draw: (ctx) => {
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+      const lo = Math.min(st.paid, st.owed), diff = st.paid - st.owed;
+      const rows = [{ y: 92, label: 'Paid', sub: 'W-2 box 2, Line 25a', v: st.paid, extra: diff > 0 }, { y: 196, label: 'Owed', sub: 'Line 24, total tax', v: st.owed, extra: diff < 0 }];
+      for (const r of rows) {
+        text(ctx, r.label, 28, r.y + 26, { size: 18, weight: 800 });
+        text(ctx, r.sub, 28, r.y + 46, { size: 12, weight: 500, color: MUTE });
+        ctx.fillStyle = INK; ctx.fillRect(X0, r.y, lo * k, 60);
+        if (r.extra) { hatch(ctx, X0 + lo * k, r.y, (r.v - lo) * k, 60); ctx.strokeStyle = ACCENT; ctx.lineWidth = 2.5; ctx.strokeRect(X0 + lo * k, r.y, (r.v - lo) * k, 60); }
+        text(ctx, money(r.v), clamp(X0 + r.v * k + 8, X0 + 8, X1 - 40), r.y + 38, { size: 16, weight: 700 });
+      }
+      if (diff !== 0) {
+        const y = diff > 0 ? 80 : 284, xa = X0 + lo * k, xb = X0 + Math.max(st.paid, st.owed) * k;
+        text(ctx, diff > 0 ? `refund ${money(diff)}` : `you owe ${money(-diff)}`, clamp((xa + xb) / 2, X0 + 60, X1 - 60), y, { align: 'center', size: 17, weight: 800, color: ACCENT });
+      }
+      const verdict = diff > 0 ? `Paid more than you owe: refund of ${money(diff)} on Line 34`
+        : diff < 0 ? `Paid less than you owe: ${money(-diff)} due on Line 37` : 'Paid exactly what you owe: $0 either way';
+      text(ctx, verdict, 28, 336, { size: 18, weight: 700 });
+    } });
+    const row = learn.controls(host);
+    document.fonts?.ready.then(() => cv.redraw());
+    const s = learn.slider(row, { label: 'Tax withheld, W-2 box 2', min: 0, max: 1500, step: 10, value: st.paid, format: money, onInput: (v) => { st.paid = v; cv.redraw(); } });
+    return { cue(name) { if (name === 'flip') s.set(300); if (name === 'back') s.set(820); } };
+  });
+})();
+</script>
+<script>// The lesson player: one step per screen, predict-first questions, narration that highlights each word as it's read,
+// and a speed control. Each step waits for the reader; Next moves on and keeps reading aloud if they were listening.
+// Lesson data comes from window.LESSON, narration timings from window.NARRATION.
+(() => {
+  const L = window.LESSON, N = window.NARRATION || {};
+  const { el } = window.learn;
+  const $ = (s) => document.querySelector(s);
+  const app = $('#app'), audio = $('#audio'), player = $('#player'), tip = $('#tip');
+  const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('learn:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('learn:' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+  };
+  const steps = L.steps || [];
+  const S = { i: -1, playing: false, speed: store.get('speed', 1), listen: false, answers: {}, view: null, widget: null, run: 0, raf: 0, current: null, voice: undefined };
+
+  // ---------- key terms ----------
+  const defs = new Map((L.terms || []).map((t) => [t.term.toLowerCase(), t]));
+  function termFor(text) {
+    const k = text.toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu, '').trim();
+    if (defs.has(k)) return defs.get(k);
+    for (const [t, v] of defs) if (k === t + 's' || k === t + 'es' || (t.endsWith('y') && k === t.slice(0, -1) + 'ies')) return v;
+    return null;
+  }
+
+  // ---------- text to words ----------
+  // **bold** marks a key term, [[name]] fires cue "name" on the widget when the next word is read.
+  // build.py splits narration the same way, so word i on screen is word i in the timings.
+  function parse(text) {
+    const words = [], paras = [], callouts = new Set();
+    for (const raw of String(text || '').trim().split(/\n\s*\n/)) {
+      let src = raw.replace(/\s+/g, ' ').trim();
+      // A paragraph starting with "> " is a stand-out fact or a memory aid: read like the rest, shown as a callout.
+      if (/^>\s?/.test(src)) { callouts.add(paras.length); src = src.replace(/^>\s?/, ''); }
+      let p = '', boldAt = null; const bolds = [], cues = [];
+      for (let j = 0; j < src.length;) {
+        if (src.startsWith('**', j)) { if (boldAt == null) boldAt = p.length; else { bolds.push([boldAt, p.length]); boldAt = null; } j += 2; continue; }
+        const m = src.slice(j).match(/^\[\[([\w-]+)\]\]\s?/);
+        if (m) { cues.push([p.length, m[1]]); j += m[0].length; continue; }
+        p += src[j]; j++;
+      }
+      const ids = []; const re = /\S+/g; let mm;
+      while ((mm = re.exec(p))) {
+        const s = mm.index, e = s + mm[0].length;
+        const bi = bolds.findIndex(([a, z]) => s < z && e > a);
+        const w = { t: mm[0], s, cues: [] };
+        if (bi >= 0) { w.bid = `${paras.length}:${bi}`; w.btext = p.slice(bolds[bi][0], bolds[bi][1]); }
+        ids.push(words.length); words.push(w);
+      }
+      for (const [at, name] of cues) { const id = ids.find((k) => words[k].s >= at) ?? ids[ids.length - 1]; if (id != null) words[id].cues.push(name); }
+      paras.push(ids);
+    }
+    return { words, paras, callouts };
+  }
+
+  function renderWords(host, parsed, tag = 'p') {
+    const spans = [];
+    parsed.paras.forEach((ids, pi) => {
+      const p = el(tag, parsed.callouts?.has(pi) ? 'callout' : null);
+      for (let k = 0; k < ids.length;) {
+        const w = parsed.words[ids[k]];
+        if (w.bid) {
+          const g = el('span', 'term'); g.tabIndex = 0;
+          const t = termFor(w.btext); g.dataset.term = w.btext; if (t) g.dataset.def = t.def;
+          let first = true;
+          while (k < ids.length && parsed.words[ids[k]].bid === w.bid) {
+            if (!first) g.appendChild(document.createTextNode(' '));
+            const s = el('span', 'w', parsed.words[ids[k]].t); spans[ids[k]] = s; g.appendChild(s); first = false; k++;
+          }
+          p.append(g, ' ');
+        } else { const s = el('span', 'w', w.t); spans[ids[k]] = s; p.append(s, ' '); k++; }
+      }
+      host.appendChild(p);
+    });
+    return { words: parsed.words, spans, cur: -1, readTo: -1, fired: new Set() };
+  }
+
+  function highlight(unit, idx) {
+    if (!unit || unit.cur === idx) return;
+    unit.spans[unit.cur]?.classList.remove('on');
+    for (let k = unit.readTo + 1; k <= idx; k++) unit.spans[k]?.classList.add('read');
+    unit.readTo = Math.max(unit.readTo, idx);
+    unit.cur = idx;
+    if (idx < 0) return;
+    unit.spans[idx]?.classList.add('on');
+    if (!unit.fired.has(idx)) { unit.fired.add(idx); for (const c of unit.words[idx]?.cues || []) S.widget?.cue?.(c); }
+  }
+
+  // ---------- narration ----------
+  function pickVoice() {
+    if (S.voice !== undefined) return S.voice;
+    const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter((v) => /^en([-_]|$)/i.test(v.lang));
+    for (const p of [/premium/i, /enhanced/i, /^(ava|zoe|evan|nathan|joelle|noelle)\b/i, /^samantha/i, /^daniel/i]) {
+      const v = vs.find((x) => p.test(x.name) && x.localService); if (v) return (S.voice = v);
+    }
+    return (S.voice = vs.find((x) => x.localService) || vs[0] || null);
+  }
+  if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => { S.voice = undefined; setVoiceLabel(); });
+
+  function stopSpeech() {
+    S.run++;
+    cancelAnimationFrame(S.raf);
+    audio.pause();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (S.current) { S.current.unit.host?.classList.remove('live'); clearInterval(S.current.est); }
+    S.current = null;
+  }
+
+  function speak(key, unit, done) {
+    stopSpeech();
+    const run = S.run;
+    unit.host?.classList.add('live');
+    const finish = () => { if (run !== S.run) return; unit.host?.classList.remove('live'); highlight(unit, unit.words.length - 1); unit.spans[unit.cur]?.classList.remove('on'); S.current = null; done && done(); };
+    const n = N[key];
+    if (n && n.src) {
+      S.current = { key, unit, mode: 'audio' };
+      audio.src = n.src; audio.playbackRate = S.speed; audio.preservesPitch = true; audio.currentTime = 0;
+      const tick = () => {
+        if (run !== S.run) return;
+        const t = audio.currentTime; let lo = 0, hi = n.words.length;
+        while (lo < hi) { const mid = (lo + hi) >> 1; if (n.words[mid][0] <= t) lo = mid + 1; else hi = mid; }
+        highlight(unit, lo - 1);
+        if (!audio.paused && !audio.ended) S.raf = requestAnimationFrame(tick);
+      };
+      audio.onplay = () => { cancelAnimationFrame(S.raf); S.raf = requestAnimationFrame(tick); };
+      audio.onended = finish;
+      audio.play().catch(() => setPlaying(false));
+    } else if (window.speechSynthesis && pickVoice()) {
+      S.current = { key, unit, mode: 'web' };
+      webSpeak(unit, run, finish);
+    } else {
+      setPlaying(false);
+    }
+  }
+
+  // The browser's own voice, one sentence at a time (long utterances stall in Chrome). Words light up from boundary
+  // events; voices that don't send them get an estimate from the speaking rate.
+  function webSpeak(unit, run, done) {
+    const words = unit.words.map((w) => w.t);
+    const sents = []; let a0 = 0;
+    words.forEach((w, k) => { if (/[.!?]["')\]]*$/.test(w) || k === words.length - 1) { sents.push([a0, k + 1]); a0 = k + 1; } });
+    let si = 0;
+    const next = () => {
+      clearInterval(S.current?.est);
+      if (run !== S.run) return;
+      if (si >= sents.length) return done();
+      const [a, b] = sents[si];
+      const offs = []; let c = 0; for (let k = a; k < b; k++) { offs.push(c); c += words[k].length + 1; }
+      const u = new SpeechSynthesisUtterance(words.slice(a, b).join(' '));
+      u.voice = pickVoice(); u.rate = S.speed;
+      let heard = false;
+      u.onboundary = (e) => {
+        if (run !== S.run || (e.name && e.name !== 'word')) return;
+        heard = true; clearInterval(S.current?.est);
+        let k = 0; while (k + 1 < offs.length && offs[k + 1] <= e.charIndex) k++;
+        highlight(unit, a + k);
+      };
+      u.onstart = () => {
+        if (run !== S.run) return;
+        highlight(unit, a);
+        setTimeout(() => {
+          if (heard || run !== S.run || !S.current) return;
+          const t0 = performance.now();
+          S.current.est = setInterval(() => highlight(unit, Math.min(b - 1, a + Math.floor(((performance.now() - t0) / 1000) * 2.6 * S.speed))), 100);
+        }, 400);
+      };
+      u.onend = u.onerror = () => { si++; next(); };
+      speechSynthesis.speak(u);
+    };
+    next();
+  }
+
+  function setPlaying(on) {
+    S.playing = on;
+    player.classList.toggle('playing', on);
+    $('#play').setAttribute('aria-label', on ? 'Pause narration (Space)' : 'Play narration (Space)');
+    if (!on) { if (S.current) { if (S.current.mode === 'audio') audio.pause(); else speechSynthesis.pause(); } }
+  }
+
+  // S.listen is whether they want the steps read aloud: play turns it on, pause turns it off.
+  function play() {
+    S.listen = true;
+    if (S.i < 0 || S.i >= steps.length) { go(0, true); return; }
+    if (S.current) { setPlaying(true); if (S.current.mode === 'audio') audio.play(); else speechSynthesis.resume(); return; }
+    const st = steps[S.i];
+    if (S.view?.checkShown && st.check && S.answers[st.id + '.c'] == null) return; // waiting for their answer
+    if (S.view?.checkShown) { go(S.i + 1, true); return; }
+    setPlaying(true);
+    narrate();
+  }
+
+  function pause() { S.listen = false; setPlaying(false); }
+
+  function narrate() {
+    const st = steps[S.i], v = S.view;
+    if (!st || !v) return;
+    if (st.predict && S.answers[st.id + '.p'] == null) { speak(st.id + '.q', v.q, () => setPlaying(false)); return; }
+    speak(st.id + '.say', v.say, afterSay);
+  }
+
+  // A step never moves on by itself: people look at the picture for different lengths of time, so the step waits
+  // until they press Next.
+  function afterSay() {
+    const st = steps[S.i];
+    if (st.check && S.answers[st.id + '.c'] == null) showCheck();
+    setPlaying(false);
+  }
+
+  // ---------- questions ----------
+  function questionCard(host, qd, label, key, onAnswer, narrateUnit) {
+    const card = el('div', 'card'); card.appendChild(el('p', 'label', label));
+    const qEl = el('div', 'q'); card.appendChild(qEl);
+    const unit = narrateUnit ? renderWords(qEl, parse(qd.q), 'span') : (qEl.textContent = qd.q, null);
+    if (unit) unit.host = qEl;
+    const list = el('div', 'choices'); card.appendChild(list);
+    const why = el('p', 'why'); why.hidden = true; card.appendChild(why);
+    const btns = qd.choices.map((c, k) => { const b = el('button', 'choice', c); b.type = 'button'; b.addEventListener('click', () => answer(k)); list.appendChild(b); return b; });
+    function show(k) {
+      btns.forEach((b, j) => { b.disabled = true; if (j === qd.answer) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+      why.hidden = false; why.innerHTML = '';
+      why.append(el('b', null, k === qd.answer ? 'Right. ' : 'Not quite. '), document.createTextNode(qd.why || ''));
+    }
+    function answer(k) { if (S.answers[key] != null) return; S.answers[key] = k; show(k); onAnswer && onAnswer(k === qd.answer); }
+    if (S.answers[key] != null) show(S.answers[key]);
+    host.appendChild(card);
+    return { card, unit };
+  }
+
+  function showCheck() {
+    const st = steps[S.i], v = S.view;
+    if (!st?.check || v.checkShown) return false;
+    v.checkShown = true;
+    questionCard(v.checkHost, st.check, 'Check yourself', st.id + '.c');
+    v.checkHost.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return true;
+  }
+
+  // ---------- screens ----------
+  function renderIntro() {
+    const box = el('section', 'intro');
+    const words = steps.reduce((n, s) => n + parse(s.say).words.length, 0);
+    box.appendChild(el('p', 'kicker', `${steps.length} steps · about ${Math.max(1, Math.round(words / 150 + steps.length * 0.3))} min`));
+    box.appendChild(el('h1', null, L.title));
+    if (L.subtitle) box.appendChild(el('p', 'sub', L.subtitle));
+    if (L.terms?.length) {
+      box.appendChild(el('p', 'meta', 'Words you’ll meet'));
+      const g = el('div', `terms c${L.terms.length === 4 || L.terms.length === 2 ? 2 : 3}`);
+      for (const t of L.terms) { const d = el('div'); d.append(el('b', null, t.term), document.createTextNode(t.def)); g.appendChild(d); }
+      box.appendChild(g);
+    }
+    box.appendChild(el('p', 'meta', 'What you’ll go through'));
+    const ol = el('ol', 'outline'); for (const st of steps) ol.appendChild(el('li', null, st.title)); box.appendChild(ol);
+    const go0 = el('button', 'go', 'Start'); go0.type = 'button';
+    go0.addEventListener('click', () => { S.listen = true; go(0, true); });
+    const read = el('button', 'go ghost', 'Read without sound'); read.type = 'button';
+    read.addEventListener('click', () => { S.listen = false; go(0, false); });
+    const row = el('div'); row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap'; row.append(go0, read);
+    box.appendChild(row);
+    app.appendChild(box);
+  }
+
+  function renderStep(st, idx) {
+    const sec = el('section', 'step');
+    const hasVisual = !!(st.widget || st.image);
+    if (!hasVisual) sec.classList.add('no-visual');
+    const text = el('div', 'text');
+    text.append(el('p', 'kicker', `Step ${idx + 1} of ${steps.length}`), el('h2', 'title', st.title));
+    const v = { sec };
+    if (st.predict) {
+      const gated = S.answers[st.id + '.p'] == null;
+      if (gated) sec.classList.add('gated');
+      const q = questionCard(text, st.predict, 'Predict first', st.id + '.p', () => {
+        sec.classList.remove('gated');
+        if (S.listen) { setPlaying(true); speak(st.id + '.say', v.say, afterSay); }
+      }, true);
+      v.q = q.unit;
+    }
+    const sayHost = el('div', 'say'); text.appendChild(sayHost);
+    v.say = renderWords(sayHost, parse(st.say)); v.say.host = sayHost;
+    if (st.jots?.length) { // the step's dot jots: what they'd write in their notes, shown but not read aloud
+      const jots = el('div', 'jots'); jots.appendChild(el('p', 'label', 'Key points'));
+      const ul = el('ul'); for (const j of st.jots) ul.appendChild(el('li', null, j));
+      jots.appendChild(ul); text.appendChild(jots);
+    }
+    v.checkHost = el('div'); text.appendChild(v.checkHost);
+    if (st.check && S.answers[st.id + '.c'] != null) { v.checkShown = true; questionCard(v.checkHost, st.check, 'Check yourself', st.id + '.c'); }
+    sec.appendChild(text);
+    if (hasVisual) {
+      const fig = el('figure', 'visual');
+      if (st.image) { const img = el('img'); img.src = st.image; img.alt = st.alt || st.title; fig.appendChild(img); }
+      if (st.widget) {
+        const fn = window.learn.widgets[st.widget];
+        if (fn) { try { S.widget = fn(fig, { step: st, options: st.widgetOptions || {} }) || null; } catch (e) { console.error(e); fig.appendChild(el('p', 'w-caption', `The ${st.widget} demo failed to load.`)); } }
+        else fig.appendChild(el('p', 'w-caption', `No widget called ${st.widget}.`));
+      }
+      if (st.caption) fig.appendChild(el('figcaption', null, st.caption));
+      sec.appendChild(fig);
+    }
+    app.appendChild(sec);
+    S.view = v;
+  }
+
+  function renderEnd() {
+    const box = el('section', 'end');
+    box.appendChild(el('p', 'kicker', 'Recap'));
+    box.appendChild(el('h2', null, L.recapTitle || 'What you now know'));
+    const ul = el('ul', 'recap'); for (const r of L.recap || []) ul.appendChild(el('li', null, r)); box.appendChild(ul);
+    if (L.quiz?.length) {
+      box.appendChild(el('p', 'kicker', 'Quick quiz'));
+      const score = el('p', 'score'); box.appendChild(score);
+      const upd = () => { const done = L.quiz.filter((_, k) => S.answers['quiz.' + k] != null); const right = L.quiz.filter((q, k) => S.answers['quiz.' + k] === q.answer); score.textContent = done.length ? `${right.length} of ${done.length} right so far` : `${L.quiz.length} questions, no peeking back.`; };
+      L.quiz.forEach((q, k) => questionCard(box, q, `Question ${k + 1}`, 'quiz.' + k, upd));
+      upd();
+    }
+    // Where each stand-out fact and real-world number came from, in step order (build.py checks every one).
+    const sources = steps.flatMap((st) => st.sources || []);
+    if (sources.length) {
+      box.appendChild(el('p', 'kicker', 'Sources'));
+      const ul = el('ul', 'sources');
+      for (const s of sources) {
+        const li = el('li', null, `${s.claim}: `);
+        const a = el('a', null, s.title); a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+        li.appendChild(a); ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
+    const again = el('button', 'go ghost', 'Start over'); again.type = 'button';
+    again.addEventListener('click', () => { S.answers = {}; go(-1, false); });
+    box.appendChild(again);
+    app.appendChild(box);
+  }
+
+  function render() {
+    app.innerHTML = ''; S.view = null;
+    player.hidden = S.i < 0; // the intro's Start button is the only control it needs
+    if (S.i < 0) renderIntro(); else if (S.i >= steps.length) renderEnd(); else renderStep(steps[S.i], S.i);
+    const prog = $('#progress'); prog.innerHTML = '';
+    steps.forEach((st, k) => { const b = el('button'); b.type = 'button'; b.title = `${k + 1}. ${st.title}`; b.setAttribute('aria-label', `Step ${k + 1}: ${st.title}`); if (k < S.i) b.classList.add('done'); if (k === S.i) b.classList.add('cur'); b.addEventListener('click', () => go(k, S.listen)); prog.appendChild(b); });
+    updateCount();
+  }
+
+  function updateCount() {
+    const left = steps.slice(Math.max(0, S.i)).reduce((n, s) => n + parse(s.say).words.length, 0);
+    $('#count').textContent = S.i < 0 ? `${steps.length} steps` : S.i >= steps.length ? 'Done' : `${S.i + 1} / ${steps.length} · ${Math.max(1, Math.round(left / (150 * S.speed)))} min left`;
+  }
+
+  function go(i, readAloud) {
+    stopSpeech();
+    try { S.widget?.destroy?.(); } catch (e) { /* ignore */ }
+    S.widget = null;
+    S.i = Math.max(-1, Math.min(steps.length, i));
+    render();
+    window.scrollTo(0, 0);
+    if (readAloud && S.i >= 0 && S.i < steps.length) { setPlaying(true); narrate(); }
+    else setPlaying(false);
+  }
+
+  function next() {
+    if (S.i >= 0 && S.i < steps.length && steps[S.i].check && S.answers[steps[S.i].id + '.c'] == null && !S.view.checkShown) { stopSpeech(); setPlaying(false); showCheck(); return; }
+    go(S.i + 1, S.listen);
+  }
+
+  // ---------- controls ----------
+  function setVoiceLabel() {
+    const any = Object.values(N).find((n) => n && n.src);
+    const v = any ? null : pickVoice();
+    $('#voice').textContent = any ? (L.voiceLabel || 'Narrated') : v ? `Voice: ${v.name.replace(/\s*\(.*\)$/, '')}` : 'No voice';
+  }
+  // Above 1.5x, comprehension drops measurably, so those speeds are labelled for review.
+  const speedLabel = (s) => (s > 1.5 ? `${s}× review` : `${s}×`);
+  function setSpeed(s) { S.speed = s; store.set('speed', s); audio.playbackRate = s; $('#speed').textContent = speedLabel(s); updateCount(); }
+  $('#play').addEventListener('click', () => (S.playing ? pause() : play()));
+  $('#next').addEventListener('click', next);
+  $('#prev').addEventListener('click', () => go(S.i - 1, S.listen));
+  $('#home').addEventListener('click', () => go(-1, false));
+  $('#speed').addEventListener('click', () => setSpeed(SPEEDS[(SPEEDS.indexOf(S.speed) + 1) % SPEEDS.length] || 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === ' ') { if (e.target.closest('button')) return; e.preventDefault(); S.playing ? pause() : play(); }
+    else if (e.key === 'ArrowRight') next();
+    else if (e.key === 'ArrowLeft') go(S.i - 1, S.listen);
+    else if (e.key === ']' || e.key === '=' || e.key === '+') setSpeed(SPEEDS[Math.min(SPEEDS.length - 1, SPEEDS.indexOf(S.speed) + 1)]);
+    else if (e.key === '[' || e.key === '-') setSpeed(SPEEDS[Math.max(0, SPEEDS.indexOf(S.speed) - 1)]);
+  });
+  const showTip = (t) => {
+    if (!t?.dataset.def) return;
+    tip.innerHTML = ''; tip.append(el('b', null, t.dataset.term), document.createTextNode(t.dataset.def)); tip.hidden = false;
+    const r = t.getBoundingClientRect(); const w = Math.min(300, window.innerWidth - 24);
+    tip.style.left = `${Math.max(12, Math.min(r.left, window.innerWidth - w - 12))}px`;
+    tip.style.top = `${r.bottom + 8}px`;
+  };
+  document.addEventListener('mouseover', (e) => { const t = e.target.closest('.term'); if (t) showTip(t); else tip.hidden = true; });
+  document.addEventListener('focusin', (e) => { const t = e.target.closest('.term'); if (t) showTip(t); });
+  document.addEventListener('focusout', () => { tip.hidden = true; });
+  window.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+
+  $('#speed').textContent = speedLabel(S.speed);
+  setVoiceLabel();
+  render();
+})();
+</script>
+</body>
+</html>
